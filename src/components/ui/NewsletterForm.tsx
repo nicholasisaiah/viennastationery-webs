@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface NewsletterFormProps {
@@ -17,35 +17,39 @@ export function NewsletterForm({
   const { lang } = useLanguage();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "duplicate">("idle");
+  const isSubmittingRef = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes("@")) {
+    if (isSubmittingRef.current || status === "loading") return;
+
+    const cleanEmail = email.trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!cleanEmail || !emailRegex.test(cleanEmail)) {
       setStatus("error");
       return;
     }
 
+    isSubmittingRef.current = true;
     setStatus("loading");
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source }),
+        body: JSON.stringify({ email: cleanEmail, source }),
       });
       if (res.status === 201) {
         setStatus("success");
         setEmail("");
-        setTimeout(() => setStatus("idle"), 4000);
       } else if (res.status === 409) {
         setStatus("duplicate");
-        setTimeout(() => setStatus("idle"), 4000);
       } else {
         setStatus("error");
-        setTimeout(() => setStatus("idle"), 4000);
       }
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 4000);
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
@@ -104,6 +108,7 @@ export function NewsletterForm({
           />
           <button
             type="submit"
+            disabled={status === "loading"}
             className="
               px-7 py-3
               bg-vienna-rose text-white
@@ -112,30 +117,34 @@ export function NewsletterForm({
               hover:bg-vienna-rose-dark
               transition-colors duration-200
               focus-visible:ring-2 focus-visible:ring-vienna-rose focus-visible:ring-offset-2
-              cursor-pointer
+              cursor-pointer disabled:opacity-50
             "
           >
-            Join the Journal
+            {status === "loading" ? (lang === "id" ? "Memuat..." : "Loading...") : "Join the Journal"}
           </button>
         </form>
 
         {status !== "idle" && status !== "loading" && (
           <p
             id="newsletter-status-card"
-            className={`text-sm mt-3 font-nunito ${
-              status === "success" ? "text-green-600 font-semibold" : status === "duplicate" ? "text-vienna-rose font-semibold" : "text-red-500"
+            className={`text-sm mt-3 font-nunito px-4 py-2 rounded-xl inline-block ${
+              status === "success"
+                ? "bg-green-50 border border-green-200 text-green-700 font-semibold"
+                : status === "duplicate"
+                ? "bg-amber-50 border border-amber-300 text-amber-800 font-semibold"
+                : "bg-red-50 border border-red-200 text-red-600"
             }`}
             role="status"
             aria-live="polite"
           >
             {status === "success"
               ? lang === "id"
-                ? "♡ Terima kasih sudah berlangganan!"
-                : "♡ Thank you for subscribing!"
+                ? "♡ Terima kasih sudah berlangganan! Email kamu berhasil terdaftar."
+                : "♡ Thank you for subscribing! Your email is now registered."
               : status === "duplicate"
               ? lang === "id"
-                ? "✓ Kamu sudah terdaftar sebelumnya!"
-                : "✓ You are already subscribed!"
+                ? "⚠️ Email ini sudah digunakan / sudah subscribe sebelumnya!"
+                : "⚠️ This email is already used / already subscribed!"
               : lang === "id"
               ? "Terjadi kesalahan. Silakan coba lagi."
               : "Something went wrong. Please try again."}
@@ -234,24 +243,24 @@ export function NewsletterForm({
       {status !== "idle" && status !== "loading" && (
         <p
           id="newsletter-status-inline"
-          className={`text-xs mt-2 font-nunito ${
+          className={`text-xs mt-2.5 font-nunito px-3 py-2 rounded-xl ${
             status === "success"
-              ? "text-green-600 font-semibold"
+              ? "bg-green-50 border border-green-200 text-green-700 font-semibold"
               : status === "duplicate"
-              ? "text-vienna-rose font-semibold"
-              : "text-red-500"
+              ? "bg-amber-50 border border-amber-300 text-amber-800 font-semibold"
+              : "bg-red-50 border border-red-200 text-red-600"
           }`}
           role="status"
           aria-live="polite"
         >
           {status === "success"
             ? lang === "id"
-              ? "♡ Terima kasih sudah berlangganan!"
-              : "♡ Thank you for subscribing!"
+              ? "♡ Terima kasih sudah berlangganan! Email kamu berhasil terdaftar."
+              : "♡ Thank you for subscribing! Your email is now registered."
             : status === "duplicate"
             ? lang === "id"
-              ? "✓ Kamu sudah terdaftar sebelumnya!"
-              : "✓ You are already subscribed!"
+              ? "⚠️ Email ini sudah digunakan / sudah subscribe sebelumnya!"
+              : "⚠️ This email is already used / already subscribed!"
             : lang === "id"
             ? "Terjadi kesalahan. Silakan coba lagi."
             : "Something went wrong. Please try again."}

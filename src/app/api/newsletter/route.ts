@@ -36,7 +36,8 @@ export async function POST(request: Request) {
     const { email, source = "journal" } = body;
 
     // --- validate ---
-    if (!email || typeof email !== "string" || !email.includes("@")) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || typeof email !== "string" || !emailRegex.test(email.trim())) {
       return Response.json({ error: "Invalid email address" }, { status: 400 });
     }
 
@@ -45,6 +46,8 @@ export async function POST(request: Request) {
     // --- insert ---
     // Note: Do NOT chain .select() here because the anon role only has INSERT
     // permission via RLS (not SELECT), and INSERT ... RETURNING requires SELECT policy.
+    // The database table `newsletter_subscribers` enforces UNIQUE(email),
+    // guaranteeing no duplicate email can ever be stored.
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
     const { error } = await supabase
@@ -52,9 +55,19 @@ export async function POST(request: Request) {
       .insert({ email: cleanEmail, source, is_active: true });
 
     if (error) {
-      // Duplicate email — unique constraint violation
-      if (error.code === "23505") {
-        return Response.json({ error: "already_subscribed" }, { status: 409 });
+      // Duplicate email — unique constraint violation (Postgres code 23505)
+      if (
+        error.code === "23505" ||
+        error.message?.toLowerCase().includes("duplicate") ||
+        error.message?.toLowerCase().includes("unique")
+      ) {
+        return Response.json(
+          {
+            error: "already_subscribed",
+            message: "Email ini sudah digunakan / sudah subscribe sebelumnya.",
+          },
+          { status: 409 }
+        );
       }
       // Log full error for Vercel logs
       console.error("[newsletter] Supabase insert error:", {

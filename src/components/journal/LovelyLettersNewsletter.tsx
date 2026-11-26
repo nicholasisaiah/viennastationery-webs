@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { PaperTextureBackground } from "@/components/ui/PaperTextureBackground";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -9,11 +9,16 @@ export function LovelyLettersNewsletter() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "duplicate" | "error">("idle");
   const [message, setMessage] = useState("");
+  const isSubmittingRef = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmittingRef.current || status === "loading") return;
 
-    if (!email || !email.includes("@")) {
+    const cleanEmail = email.trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!cleanEmail || !emailRegex.test(cleanEmail)) {
       setStatus("error");
       setMessage(
         lang === "id"
@@ -23,6 +28,7 @@ export function LovelyLettersNewsletter() {
       return;
     }
 
+    isSubmittingRef.current = true;
     setStatus("loading");
     setMessage("");
 
@@ -30,7 +36,7 @@ export function LovelyLettersNewsletter() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "journal" }),
+        body: JSON.stringify({ email: cleanEmail, source: "journal" }),
       });
 
       const data = await res.json();
@@ -41,16 +47,16 @@ export function LovelyLettersNewsletter() {
         setStatus("success");
         setMessage(
           lang === "id"
-            ? "♡ Terima kasih sudah berlangganan! Cek inbox kamu ♡"
-            : "♡ Thank you for subscribing! Check your inbox ♡"
+            ? "♡ Terima kasih sudah berlangganan! Email kamu berhasil terdaftar."
+            : "♡ Thank you for subscribing! Your email is now registered."
         );
         setEmail("");
-      } else if (res.status === 409) {
+      } else if (res.status === 409 || data?.error === "already_subscribed") {
         setStatus("duplicate");
         setMessage(
           lang === "id"
-            ? "✓ Email ini sudah terdaftar dalam Lovely Letters! ♡"
-            : "✓ This email is already subscribed to Lovely Letters! ♡"
+            ? "⚠️ Email ini sudah digunakan / sudah subscribe sebelumnya!"
+            : "⚠️ This email is already used / already subscribed!"
         );
       } else {
         setStatus("error");
@@ -69,6 +75,8 @@ export function LovelyLettersNewsletter() {
           : "A network error occurred. Please try again."
       );
       console.error("Newsletter fetch error:", err);
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
@@ -152,19 +160,21 @@ export function LovelyLettersNewsletter() {
             </form>
 
             {status !== "idle" && status !== "loading" && (
-              <p
-                className={`text-sm pt-2 font-nunito ${
-                  status === "success"
-                    ? "text-green-600 font-semibold"
-                    : status === "duplicate"
-                    ? "text-vienna-rose font-semibold"
-                    : "text-red-500"
-                }`}
-                role="status"
-                aria-live="polite"
-              >
-                {message}
-              </p>
+              <div className="pt-2">
+                <p
+                  className={`text-sm font-nunito px-4 py-2.5 rounded-xl inline-block ${
+                    status === "success"
+                      ? "bg-green-50 border border-green-200 text-green-700 font-semibold"
+                      : status === "duplicate"
+                      ? "bg-amber-50 border border-amber-300 text-amber-800 font-semibold"
+                      : "bg-red-50 border border-red-200 text-red-600"
+                  }`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {message}
+                </p>
+              </div>
             )}
 
             <p className="text-vienna-text-light text-xs font-nunito pt-2">
