@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Article } from "@/data/articles";
+import { Article, getAuthorAvatar } from "@/data/articles";
 
 interface ArticleHeaderProps {
   article: Article;
@@ -71,7 +71,7 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
       <div className="flex items-center justify-center gap-2.5 pt-2 text-xs font-nunito text-vienna-text-muted">
         <div className="relative w-7 h-7 rounded-full overflow-hidden border border-vienna-rose/40">
           <Image
-            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=56&q=80"
+            src={getAuthorAvatar(article.author, article.authorAvatar)}
             alt={article.author}
             fill
             className="object-cover"

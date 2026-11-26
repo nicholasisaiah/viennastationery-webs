@@ -182,7 +182,8 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             {/* Author Box */}
             <AuthorBox
               name={article.author}
-              bio="Part of the Vienna Creative Team — writers, designers, and stationery enthusiasts dedicated to sharing the art of intentional living."
+              role={article.authorRole}
+              avatar={article.authorAvatar}
             />
 
             {/* Real Comments (Firebase) */}

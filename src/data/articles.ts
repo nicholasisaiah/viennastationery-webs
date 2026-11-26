@@ -7,10 +7,20 @@ export interface Article {
   excerpt: string;
   image: string;
   author: string;
+  authorAvatar?: string;
   authorRole?: string;
   date: string;
   readTime: string;
   featured?: boolean;
+}
+
+export function getAuthorAvatar(author: string, authorAvatar?: string): string {
+  if (authorAvatar) return authorAvatar;
+  const lower = author.toLowerCase();
+  if (lower.includes("carmen")) return "/team/carmen.jpg";
+  if (lower.includes("hendri")) return "/team/hendri.jpg";
+  if (lower.includes("nicholas")) return "/team/nicholas.jpg";
+  return "/team/carmen.jpg";
 }
 
 export const ARTICLES_DATA: Article[] = [
@@ -25,8 +35,9 @@ export const ARTICLES_DATA: Article[] = [
     // Aesthetic desk setup with notebooks and stationery
     image:
       "https://images.unsplash.com/photo-1483058712412-4245e9b90334?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "CREATIVE LEAD",
+    author: "Carmen Jessalyn Tjong Malik",
+    authorAvatar: "/team/carmen.jpg",
+    authorRole: "VISUAL DESIGN",
     date: "Sept 12, 2026",
     readTime: "5 min read",
     featured: true,
@@ -42,7 +53,8 @@ export const ARTICLES_DATA: Article[] = [
     // Autumn/fall stationery flat lay with warm tones
     image:
       "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=800&q=80",
-    author: "Vienna Team",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
     authorRole: "CREATIVE DIRECTION",
     date: "Sept 08, 2026",
     readTime: "4 min read",
@@ -58,8 +70,9 @@ export const ARTICLES_DATA: Article[] = [
     // Clean minimalist planner/agenda on desk
     image:
       "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "EDITORIAL",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Sept 01, 2026",
     readTime: "6 min read",
   },
@@ -74,8 +87,9 @@ export const ARTICLES_DATA: Article[] = [
     // Open journal with pen, evening/candlelight vibe
     image:
       "https://images.unsplash.com/photo-1531346680769-a1d79b57de5c?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "LIFESTYLE EDITOR",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
+    authorRole: "CREATIVE DIRECTION",
     date: "Aug 28, 2026",
     readTime: "3 min read",
   },
@@ -90,7 +104,9 @@ export const ARTICLES_DATA: Article[] = [
     // Watercolor swatches / pastel color palette
     image:
       "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80",
-    author: "Vienna Team",
+    author: "Carmen Jessalyn Tjong Malik",
+    authorAvatar: "/team/carmen.jpg",
+    authorRole: "VISUAL DESIGN",
     date: "Aug 20, 2026",
     readTime: "4 min read",
   },
@@ -105,8 +121,9 @@ export const ARTICLES_DATA: Article[] = [
     // Coffee cup with journal in morning light
     image:
       "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "CREATIVE EDITORIAL",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Aug 15, 2026",
     readTime: "5 min read",
   },
@@ -121,8 +138,9 @@ export const ARTICLES_DATA: Article[] = [
     // Decorated binder / planner with stickers and washi tape
     image:
       "https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "CREATIVE EDITORIAL",
+    author: "Carmen Jessalyn Tjong Malik",
+    authorAvatar: "/team/carmen.jpg",
+    authorRole: "VISUAL DESIGN",
     date: "Aug 10, 2026",
     readTime: "4 min read",
   },
@@ -137,8 +155,9 @@ export const ARTICLES_DATA: Article[] = [
     // Hand writing in journal, morning light
     image:
       "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "LIFESTYLE EDITOR",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
+    authorRole: "CREATIVE DIRECTION",
     date: "Aug 02, 2026",
     readTime: "5 min read",
   },
@@ -153,8 +172,9 @@ export const ARTICLES_DATA: Article[] = [
     // Colorful aesthetic desk setup with pastel tones
     image:
       "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "CREATIVE EDITORIAL",
+    author: "Carmen Jessalyn Tjong Malik",
+    authorAvatar: "/team/carmen.jpg",
+    authorRole: "VISUAL DESIGN",
     date: "Jul 25, 2026",
     readTime: "4 min read",
   },
@@ -169,7 +189,9 @@ export const ARTICLES_DATA: Article[] = [
     // Fountain pen writing on paper, close up
     image:
       "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=800&q=80",
-    author: "Vienna Team",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Jul 18, 2026",
     readTime: "6 min read",
   },
@@ -184,8 +206,9 @@ export const ARTICLES_DATA: Article[] = [
     // Bullet journal habit tracker spread
     image:
       "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "EDITORIAL",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
+    authorRole: "CREATIVE DIRECTION",
     date: "Jul 10, 2026",
     readTime: "4 min read",
   },
@@ -200,8 +223,9 @@ export const ARTICLES_DATA: Article[] = [
     // Cozy reading nook with soft blanket, books, warm light
     image:
       "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "LIFESTYLE EDITOR",
+    author: "Carmen Jessalyn Tjong Malik",
+    authorAvatar: "/team/carmen.jpg",
+    authorRole: "VISUAL DESIGN",
     date: "Jul 02, 2026",
     readTime: "5 min read",
   },
@@ -216,8 +240,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "Your MacBook Pro is powerful — but the most overlooked productivity tool on your creative desk might just be an analog notebook.",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80",
-    author: "Vienna Team",
-    authorRole: "CREATIVE LEAD",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Nov 04, 2026",
     readTime: "4 min read",
   },
@@ -230,7 +255,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "The most anticipated game in a decade is nearly here. From a 210 GB download to a first female protagonist — here's what you need to know.",
     image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=800&q=80",
-    author: "Vienna Team",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Nov 03, 2026",
     readTime: "4 min read",
   },
@@ -243,7 +270,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "Scientists warn that total dependence on screens is our greatest vulnerability. Writing on paper isn't just nostalgic — it's your most resilient backup.",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
-    author: "Vienna Team",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
+    authorRole: "CREATIVE DIRECTION",
     date: "Nov 02, 2026",
     readTime: "4 min read",
   },
@@ -256,7 +285,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "The secret to surviving volatile markets isn't better charts — it's a disciplined investment journal written by hand.",
     image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80",
-    author: "Vienna Team",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Nov 01, 2026",
     readTime: "4 min read",
   },
@@ -269,7 +300,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "AI can draft faster than you can think, but it can't replicate your voice. Here's how a notebook bridges the gap between machine efficiency and human warmth.",
     image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80",
-    author: "Vienna Team",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
+    authorRole: "CREATIVE DIRECTION",
     date: "Oct 31, 2026",
     readTime: "4 min read",
   },
@@ -282,7 +315,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "Four practical techniques to strip AI writing of its telltale stiffness — including the analog editing method that pros swear by.",
     image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80",
-    author: "Vienna Team",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Oct 30, 2026",
     readTime: "5 min read",
   },
@@ -295,7 +330,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "The 'pain of paying' disappears with cashless transactions — and your brain pays the price. Ten minutes a week of manual budgeting can change everything.",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80",
-    author: "Vienna Team",
+    author: "Carmen Jessalyn Tjong Malik",
+    authorAvatar: "/team/carmen.jpg",
+    authorRole: "VISUAL DESIGN",
     date: "Oct 29, 2026",
     readTime: "4 min read",
   },
@@ -308,7 +345,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "Top Roblox creators share one secret habit: stepping away from the screen to sketch ideas on paper before building anything.",
     image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&q=80",
-    author: "Vienna Team",
+    author: "Nicholas Isaiah",
+    authorAvatar: "/team/nicholas.jpg",
+    authorRole: "WEB DEVELOPMENT",
     date: "Oct 28, 2026",
     readTime: "3 min read",
   },
@@ -321,7 +360,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "E-readers are convenient, but no algorithm can replicate the scent of a new page or the weight of a story held in your hands.",
     image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80",
-    author: "Vienna Team",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
+    authorRole: "CREATIVE DIRECTION",
     date: "Oct 27, 2026",
     readTime: "4 min read",
   },
@@ -334,7 +375,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "Leila S. Chudori's masterpiece leaves a weight on your chest. Writing about it — quotes, letters to characters, personal reflections — is the most cathartic thing you can do.",
     image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80",
-    author: "Vienna Team",
+    author: "Carmen Jessalyn Tjong Malik",
+    authorAvatar: "/team/carmen.jpg",
+    authorRole: "VISUAL DESIGN",
     date: "Oct 26, 2026",
     readTime: "4 min read",
   },
@@ -347,7 +390,9 @@ export const ARTICLES_DATA: Article[] = [
     excerpt:
       "The most successful TikTok creators don't start with a phone — they start with a storyboard on paper. Here's why and how.",
     image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80",
-    author: "Vienna Team",
+    author: "Hendri",
+    authorAvatar: "/team/hendri.jpg",
+    authorRole: "CREATIVE DIRECTION",
     date: "Oct 25, 2026",
     readTime: "4 min read",
   },
