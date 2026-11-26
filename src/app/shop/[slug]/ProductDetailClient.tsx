@@ -30,17 +30,17 @@ export function ProductDetailClient({ product, relatedProducts }: Props) {
   return (
     <div className="min-h-screen bg-vienna-cream font-nunito">
       {/* Breadcrumb */}
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-2">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-2" aria-label="Breadcrumb">
         <ol className="flex items-center gap-2 text-xs font-outfit text-vienna-text-muted">
           <li>
             <Link href="/" className="hover:text-vienna-rose transition-colors">
-              Home
+              {lang === "id" ? "Beranda" : "Home"}
             </Link>
           </li>
           <li>/</li>
           <li>
             <Link href="/shop" className="hover:text-vienna-rose transition-colors">
-              Shop
+              {t("nav.shop")}
             </Link>
           </li>
           <li>/</li>
@@ -133,7 +133,7 @@ export function ProductDetailClient({ product, relatedProducts }: Props) {
                 )}
                 {discount && (
                   <span className="bg-vienna-rose/10 text-vienna-rose font-outfit font-bold text-xs px-2 py-0.5 rounded-pill">
-                    Hemat {discount}%
+                    {lang === "id" ? `Hemat ${discount}%` : `Save ${discount}%`}
                   </span>
                 )}
               </div>
@@ -277,17 +277,17 @@ export function ProductDetailClient({ product, relatedProducts }: Props) {
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
             {relatedProducts.map((rp) => (
-              <Link key={rp.id} href={`/shop/${rp.slug}`} className="block">
-                <ProductCard
-                  name={rp.name}
-                  price={rp.price}
-                  originalPrice={rp.originalPrice}
-                  image={rp.image}
-                  badge={rp.badge}
-                  variants={rp.variants}
-                  shopeeUrl={rp.shopeeUrl}
-                />
-              </Link>
+              <ProductCard
+                key={rp.id}
+                href={`/shop/${rp.slug}`}
+                name={rp.name}
+                price={rp.price}
+                originalPrice={rp.originalPrice}
+                image={rp.image}
+                badge={rp.badge}
+                variants={rp.variants}
+                shopeeUrl={rp.shopeeUrl}
+              />
             ))}
           </div>
         </section>

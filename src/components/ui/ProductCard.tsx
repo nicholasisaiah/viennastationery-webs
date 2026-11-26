@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export interface ProductVariant {
@@ -62,34 +63,69 @@ export function ProductCard({
       `}
     >
       {/* Image */}
-      <div className="relative overflow-hidden rounded-lg md:rounded-xl aspect-square bg-vienna-offwhite mb-3">
-        <Image
-          src={activeImage}
-          alt={name}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 50vw, 25vw"
-        />
+      {href ? (
+        <Link
+          href={href}
+          className="relative block overflow-hidden rounded-lg md:rounded-xl aspect-square bg-vienna-offwhite mb-3"
+        >
+          <Image
+            src={activeImage}
+            alt={name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 768px) 50vw, 25vw"
+          />
 
-        {badge && (
-          <span className="absolute top-2.5 left-2.5 bg-vienna-text-heading text-white text-[9px] font-outfit font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-pill shadow-xs">
-            {badge}
-          </span>
-        )}
+          {badge && (
+            <span className="absolute top-2.5 left-2.5 bg-vienna-text-heading text-white text-[9px] font-outfit font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-pill shadow-xs">
+              {badge}
+            </span>
+          )}
 
-        {discount && (
-          <span className="absolute top-2.5 right-2.5 bg-vienna-rose text-white text-[9px] font-outfit font-bold px-2 py-0.5 rounded-pill shadow-xs">
-            -{discount}%
-          </span>
-        )}
-      </div>
+          {discount && (
+            <span className="absolute top-2.5 right-2.5 bg-vienna-rose text-white text-[9px] font-outfit font-bold px-2 py-0.5 rounded-pill shadow-xs">
+              -{discount}%
+            </span>
+          )}
+        </Link>
+      ) : (
+        <div className="relative overflow-hidden rounded-lg md:rounded-xl aspect-square bg-vienna-offwhite mb-3">
+          <Image
+            src={activeImage}
+            alt={name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 768px) 50vw, 25vw"
+          />
+
+          {badge && (
+            <span className="absolute top-2.5 left-2.5 bg-vienna-text-heading text-white text-[9px] font-outfit font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-pill shadow-xs">
+              {badge}
+            </span>
+          )}
+
+          {discount && (
+            <span className="absolute top-2.5 right-2.5 bg-vienna-rose text-white text-[9px] font-outfit font-bold px-2 py-0.5 rounded-pill shadow-xs">
+              -{discount}%
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Content area — grows to fill remaining space */}
       <div className="flex flex-col flex-1">
         {/* Name */}
-        <h3 className="font-outfit font-semibold text-vienna-text-heading text-xs sm:text-sm md:text-base leading-snug line-clamp-2">
-          {name}
-        </h3>
+        {href ? (
+          <Link href={href} className="hover:text-vienna-rose transition-colors">
+            <h3 className="font-outfit font-semibold text-vienna-text-heading group-hover:text-vienna-rose transition-colors text-xs sm:text-sm md:text-base leading-snug line-clamp-2">
+              {name}
+            </h3>
+          </Link>
+        ) : (
+          <h3 className="font-outfit font-semibold text-vienna-text-heading text-xs sm:text-sm md:text-base leading-snug line-clamp-2">
+            {name}
+          </h3>
+        )}
 
         {/* Price */}
         <div className="flex items-center gap-2 mt-1.5">

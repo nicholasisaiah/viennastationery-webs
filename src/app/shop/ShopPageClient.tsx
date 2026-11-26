@@ -11,8 +11,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 
 export function ShopPageClient() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("newest");
   const [sortOpen, setSortOpen] = useState(false);
 
@@ -27,10 +28,18 @@ export function ShopPageClient() {
     { label: t("shop.sortPriceDesc"), value: "price-desc" },
   ];
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
   // Filter
   let filtered = PRODUCTS_DATA.filter((p) => {
-    if (activeCategory === "ALL") return true;
-    return p.category === activeCategory;
+    const matchCategory = activeCategory === "ALL" || p.category === activeCategory;
+    if (!matchCategory) return false;
+    if (!normalizedQuery) return true;
+    return (
+      p.name.toLowerCase().includes(normalizedQuery) ||
+      p.category.toLowerCase().includes(normalizedQuery) ||
+      p.shortDescription.toLowerCase().includes(normalizedQuery)
+    );
   });
 
   // Sort
@@ -94,8 +103,46 @@ export function ShopPageClient() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2 flex-shrink-0 relative">
-              <span className="font-outfit text-[11px] font-bold text-vienna-text-muted uppercase tracking-wider hidden sm:block">
+            <div className="flex items-center gap-2 flex-shrink-0 relative w-full sm:w-auto justify-between sm:justify-end">
+              {/* Real-time Search Input */}
+              <div className="relative flex-1 sm:w-52 md:w-64">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-vienna-text-muted pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={lang === "id" ? "Cari produk..." : "Search products..."}
+                  aria-label={lang === "id" ? "Cari produk stationery" : "Search stationery products"}
+                  className="w-full pl-9 pr-7 py-2 rounded-lg border border-vienna-lavender bg-white text-vienna-text-dark text-xs font-nunito placeholder:text-vienna-text-light focus:outline-none focus:ring-2 focus:ring-vienna-rose/40 hover:border-vienna-rose/50 transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label={lang === "id" ? "Hapus pencarian" : "Clear search"}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-vienna-text-muted hover:text-vienna-rose text-xs cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              <span className="font-outfit text-[11px] font-bold text-vienna-text-muted uppercase tracking-wider hidden lg:block">
                 {t("shop.sortLabel")}
               </span>
               <div className="relative">
@@ -159,17 +206,17 @@ export function ShopPageClient() {
             {filtered.length > 0 ? (
               <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                 {filtered.map((product) => (
-                  <Link key={product.id} href={`/shop/${product.slug}`} className="block">
-                    <ProductCard
-                      name={product.name}
-                      price={product.price}
-                      originalPrice={product.originalPrice}
-                      image={product.image}
-                      variants={product.variants}
-                      badge={product.badge}
-                      shopeeUrl={product.shopeeUrl}
-                    />
-                  </Link>
+                  <ProductCard
+                    key={product.id}
+                    href={`/shop/${product.slug}`}
+                    name={product.name}
+                    price={product.price}
+                    originalPrice={product.originalPrice}
+                    image={product.image}
+                    variants={product.variants}
+                    badge={product.badge}
+                    shopeeUrl={product.shopeeUrl}
+                  />
                 ))}
               </div>
             ) : (
@@ -182,7 +229,10 @@ export function ShopPageClient() {
                   {t("shop.emptyDesc")}
                 </p>
                 <button
-                  onClick={() => setActiveCategory("ALL")}
+                  onClick={() => {
+                    setActiveCategory("ALL");
+                    setSearchQuery("");
+                  }}
                   className="font-outfit text-xs font-bold text-vienna-rose uppercase tracking-wider underline underline-offset-4 cursor-pointer"
                 >
                   {t("shop.showAll")}

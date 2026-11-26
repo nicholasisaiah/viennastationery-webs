@@ -13,9 +13,14 @@ import {
 import { CtaFooterSection } from "@/components/layout/CtaFooterSection";
 
 export const metadata: Metadata = {
-  title: "Vienna Stationery — Making Everyday Moments a Little More Lovely",
+  title: {
+    absolute: "Vienna Stationery — Alat Tulis, Binder & Jurnal Estetik Indonesia",
+  },
   description:
-    "Aesthetic stationery for the dreamers, the planners, and those who find magic in the small details of daily life. Welcome to the world of Vienna.",
+    "Toko stationery estetik dan jurnal kreatif untuk menemani meja belajarmu. Temukan binder pastel, notebook spiral, highlighter, pulpen gel, dan inspirasi produktivitas harian.",
+  alternates: {
+    canonical: "https://viennastationery.my.id",
+  },
 };
 
 export default function Home() {

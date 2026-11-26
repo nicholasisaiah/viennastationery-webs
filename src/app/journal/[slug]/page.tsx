@@ -27,9 +27,9 @@ interface ArticleDetailPageProps {
 export async function generateMetadata({ params }: ArticleDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = ARTICLES_DATA.find((a) => a.slug === slug);
-  if (!article) return { title: "Artikel Tidak Ditemukan — Vienna Stationery" };
+  if (!article) return { title: "Artikel Tidak Ditemukan" };
 
-  const baseUrl = "https://vienna-stationery.my.id";
+  const baseUrl = "https://viennastationery.my.id";
 
   // Use Indonesian title/excerpt from TRANSLATIONS if available, else fall back to English
   let idTitle = article.title;
@@ -45,8 +45,13 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
     // fall through
   }
 
+  const parsedDate = new Date(article.date);
+  const isoDate = isNaN(parsedDate.getTime()) ? undefined : parsedDate.toISOString();
+
   return {
-    title: `${idTitle} — Vienna Journal`,
+    title: {
+      absolute: `${idTitle} — Vienna Journal`,
+    },
     description: idExcerpt,
     alternates: {
       canonical: `${baseUrl}/journal/${article.slug}`,
@@ -61,7 +66,7 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
       url: `${baseUrl}/journal/${article.slug}`,
       type: "article",
       locale: "id_ID",
-      publishedTime: article.date,
+      publishedTime: isoDate,
       authors: [article.author],
       tags: article.tags,
       images: [

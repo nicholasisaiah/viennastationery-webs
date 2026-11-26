@@ -86,17 +86,21 @@ export const metadata: Metadata = {
       "Stationery estetik untuk para pemimpi, perencana, dan mereka yang menemukan keindahan dalam detail-detail kecil.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1540553016722-983e48a2cd10?w=1200&q=80",
+        url: "https://down-id.img.susercontent.com/file/id-11134207-82251-mjrwywfom8ef33.webp",
         width: 1200,
         height: 630,
-        alt: "Vienna Stationery",
+        alt: "Vienna Stationery — Alat Tulis & Jurnal Estetik",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vienna Stationery",
+    title: "Vienna Stationery — Alat Tulis & Jurnal Estetik",
     description: "Stationery estetik untuk momen sehari-hari yang lebih indah.",
+    images: ["https://down-id.img.susercontent.com/file/id-11134207-82251-mjrwywfom8ef33.webp"],
+  },
+  alternates: {
+    canonical: "https://viennastationery.my.id",
   },
   robots: {
     index: true,
@@ -109,6 +113,33 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://viennastationery.my.id/#organization",
+      name: "Vienna Stationery",
+      url: "https://viennastationery.my.id",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://viennastationery.my.id/images/vienna-logo.png",
+      },
+      sameAs: ["https://id.shp.ee/JDMuodop"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://viennastationery.my.id/#website",
+      url: "https://viennastationery.my.id",
+      name: "Vienna Stationery",
+      publisher: {
+        "@id": "https://viennastationery.my.id/#organization",
+      },
+      inLanguage: ["id-ID", "en-US"],
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -126,6 +157,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       `}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <LanguageProvider>
           <a href="#main-content" className="skip-link">
             Skip to content

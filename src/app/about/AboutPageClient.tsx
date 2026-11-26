@@ -220,17 +220,17 @@ export function AboutPageClient() {
                       {member.name}
                     </h3>
                     <p className="font-outfit text-[11px] font-bold text-vienna-rose uppercase tracking-widest mt-0.5">
-                      {member.role}
+                      {lang === "id" ? member.roleId : member.role}
                     </p>
                   </div>
                   <p className="font-caveat text-sm text-vienna-text-muted italic leading-snug">
-                    {member.contribution}
+                    {lang === "id" ? member.contributionId : member.contribution}
                   </p>
                   <div className="pt-2 border-t border-vienna-lavender/30">
                     <span className="font-nunito text-[11px] text-vienna-text-muted">
                       {t("people.obsessed")}{" "}
                       <span className="font-semibold text-vienna-rose">
-                        {member.obsessedWith}
+                        {lang === "id" ? member.obsessedWithId : member.obsessedWith}
                       </span>
                     </span>
                   </div>

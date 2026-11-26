@@ -24,8 +24,8 @@ export function FavoritesSection() {
           </div>
 
           <div className="flex-shrink-0">
-            <Button href="/shop" variant="primary" size="md" ariaLabel={t("favorites.cta")}>
-              {t("favorites.cta")}
+            <Button href="/shop" variant="primary" size="md" ariaLabel={t("favorites.shopAll")}>
+              {t("favorites.shopAll")}
             </Button>
           </div>
         </div>
@@ -46,12 +46,12 @@ export function FavoritesSection() {
             .concat(PRODUCTS_DATA.filter((p) => !p.badge).slice(0, 4))
             .slice(0, 4)
             .map((product) => (
-            <Link
-              href={`/shop/${product.slug}`}
+            <div
               key={product.id}
               className="flex-shrink-0 w-[240px] sm:w-[280px] md:w-auto snap-start block"
             >
               <ProductCard
+                href={`/shop/${product.slug}`}
                 name={product.name}
                 price={product.price}
                 originalPrice={product.originalPrice}
@@ -60,7 +60,7 @@ export function FavoritesSection() {
                 variants={product.variants}
                 shopeeUrl={product.shopeeUrl || "https://id.shp.ee/JDMuodop"}
               />
-            </Link>
+            </div>
           ))}
         </div>
 

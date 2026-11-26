@@ -11,7 +11,7 @@ const CARD_VARIANTS = [
 ];
 
 export function MeetThePeopleSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <section className="bg-white py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +60,7 @@ export function MeetThePeopleSection() {
                     {member.name}
                   </h3>
                   <span className="text-vienna-rose font-outfit text-[10px] font-bold uppercase tracking-[0.2em] block mt-1">
-                    {member.role}
+                    {lang === "id" ? member.roleId : member.role}
                   </span>
 
                   {/* Dotted Pink Separator */}
@@ -72,7 +72,7 @@ export function MeetThePeopleSection() {
                       {t("people.contribution")}
                     </span>
                     <p className="font-playfair italic text-vienna-text-dark text-xs sm:text-sm leading-relaxed">
-                      {member.contribution}
+                      {lang === "id" ? member.contributionId : member.contribution}
                     </p>
                   </div>
                 </div>
@@ -84,7 +84,7 @@ export function MeetThePeopleSection() {
                       {t("people.obsessed")}{" "}
                     </span>
                     <span className="font-semibold text-vienna-rose">
-                      {member.obsessedWith}
+                      {lang === "id" ? member.obsessedWithId : member.obsessedWith}
                     </span>
                   </p>
                 </div>

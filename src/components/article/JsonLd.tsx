@@ -6,8 +6,10 @@ interface JsonLdProps {
   baseUrl?: string;
 }
 
-export function JsonLd({ article, baseUrl = "https://vienna-stationery.com" }: JsonLdProps) {
+export function JsonLd({ article, baseUrl = "https://viennastationery.my.id" }: JsonLdProps) {
   const articleUrl = `${baseUrl}/journal/${article.slug}`;
+  const parsedDate = new Date(article.date);
+  const isoDate = isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString();
 
   const blogPostingData = {
     "@context": "https://schema.org",
@@ -15,18 +17,19 @@ export function JsonLd({ article, baseUrl = "https://vienna-stationery.com" }: J
     headline: article.title,
     description: article.excerpt,
     image: [article.image.startsWith("http") ? article.image : `${baseUrl}${article.image}`],
-    datePublished: article.date,
-    dateModified: article.date,
+    datePublished: isoDate,
+    dateModified: isoDate,
     author: {
       "@type": "Person",
       name: article.author,
+      image: article.authorAvatar ? `${baseUrl}${article.authorAvatar}` : undefined,
     },
     publisher: {
       "@type": "Organization",
       name: "Vienna Stationery",
       logo: {
         "@type": "ImageObject",
-        url: `${baseUrl}/favicon.ico`,
+        url: `${baseUrl}/images/vienna-logo.png`,
       },
     },
     mainEntityOfPage: {

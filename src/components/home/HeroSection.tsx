@@ -9,10 +9,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 export function HeroSection() {
   const { t } = useLanguage();
-  const scrollToAbout = () => {
-    const aboutEl = document.getElementById("about-section");
-    if (aboutEl) aboutEl.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <PaperTextureBackground variant="gray" className="py-12 md:py-20 lg:py-24 overflow-hidden">
@@ -33,10 +29,10 @@ export function HeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Button onClick={scrollToAbout} variant="primary" size="lg" ariaLabel={t("hero.ctaJournal")}>
+              <Button href="/journal" variant="primary" size="lg" ariaLabel={t("hero.ctaJournal")}>
                 {t("hero.ctaJournal")}
               </Button>
-              <Button href="https://id.shp.ee/JDMuodop" variant="secondary" size="lg" ariaLabel={t("hero.ctaShop")}>
+              <Button href="/shop" variant="secondary" size="lg" ariaLabel={t("hero.ctaShop")}>
                 {t("hero.ctaShop")}
               </Button>
             </div>

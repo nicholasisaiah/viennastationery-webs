@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/design-system", "/api/"],
       },
     ],
-    sitemap: "https://vienna-stationery.my.id/sitemap.xml",
-    host: "https://vienna-stationery.my.id",
+    sitemap: "https://viennastationery.my.id/sitemap.xml",
+    host: "https://viennastationery.my.id",
   };
 }

@@ -3,14 +3,17 @@ import { Metadata } from "next";
 import { AboutPageClient } from "./AboutPageClient";
 
 export const metadata: Metadata = {
-  title: "About Vienna — Our Story, Our People, Our Why",
+  title: "Tentang Kami — Cerita, Filosofi & Tim Kami",
   description:
-    "Vienna Stationery began with a love for quiet mornings and beautiful notebooks. Learn about our story, values, and the people who make it all happen.",
+    "Kenali asal mula Vienna Stationery, filosofi desain kami, dan tim kreatif yang menghadirkan keindahan ke meja belajarmu.",
+  alternates: {
+    canonical: "https://viennastationery.my.id/about",
+  },
   openGraph: {
-    title: "About Vienna — Making Everyday Moments a Little More Lovely",
-    description: "The story behind the stationery, the people, and the details.",
-    url: "https://vienna-stationery.com/about",
-    images: ["https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&q=80"],
+    title: "Tentang Vienna Stationery — Membuat Momen Sehari-hari Lebih Indah",
+    description: "Cerita di balik koleksi stationery estetik, filosofi, dan orang-orang di balik Vienna.",
+    url: "https://viennastationery.my.id/about",
+    images: ["https://down-id.img.susercontent.com/file/id-11134207-82251-mjrwywfom8ef33.webp"],
   },
 };
 

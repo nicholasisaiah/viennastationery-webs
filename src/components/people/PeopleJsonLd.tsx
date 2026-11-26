@@ -5,7 +5,7 @@ interface PeopleJsonLdProps {
   baseUrl?: string;
 }
 
-export function PeopleJsonLd({ baseUrl = "https://vienna-stationery.com" }: PeopleJsonLdProps) {
+export function PeopleJsonLd({ baseUrl = "https://viennastationery.my.id" }: PeopleJsonLdProps) {
   const aboutPageData = {
     "@context": "https://schema.org",
     "@type": "AboutPage",

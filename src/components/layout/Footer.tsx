@@ -6,7 +6,7 @@ import { NewsletterForm } from "@/components/ui/NewsletterForm";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   const NAVIGATION_LINKS = [
@@ -16,9 +16,9 @@ export function Footer() {
     { label: t("footer.people"), href: "/people-behind-this-web" },
   ];
 
-  const CUSTOMER_CARE_LINKS = [
-    { label: "Shopee", href: "https://id.shp.ee/JDMuodop" },
-    { label: "FAQ", href: "#" },
+  const EXPLORE_LINKS = [
+    { label: lang === "id" ? "Toko Resmi Shopee" : "Official Shopee Store", href: "https://id.shp.ee/JDMuodop" },
+    { label: lang === "id" ? "Arsip Semua Artikel" : "All Journal Archive", href: "/journal/archive" },
   ];
 
   return (
@@ -56,7 +56,7 @@ export function Footer() {
           {/* Navigation */}
           <div>
             <h3 className="font-outfit font-bold text-vienna-text-heading text-xs uppercase tracking-[0.2em] mb-4">
-              Navigasi
+              {lang === "id" ? "Navigasi" : "Navigation"}
             </h3>
             <ul className="space-y-3" role="list">
               {NAVIGATION_LINKS.map(({ label, href }) => (
@@ -70,19 +70,31 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Customer Care */}
+          {/* Explore & Store */}
           <div>
             <h3 className="font-outfit font-bold text-vienna-text-heading text-xs uppercase tracking-[0.2em] mb-4">
-              Bantuan
+              {lang === "id" ? "Jelajahi" : "Explore"}
             </h3>
             <ul className="space-y-3" role="list">
-              {CUSTOMER_CARE_LINKS.map(({ label, href }) => (
+              {EXPLORE_LINKS.map(({ label, href }) => (
                 <li key={label}>
-                  <a href={href} target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="text-vienna-text-muted hover:text-vienna-text-heading text-sm font-nunito transition-colors duration-200">
-                    {label}
-                  </a>
+                  {href.startsWith("http") ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-vienna-text-muted hover:text-vienna-text-heading text-sm font-nunito transition-colors duration-200"
+                    >
+                      {label} ↗
+                    </a>
+                  ) : (
+                    <Link
+                      href={href}
+                      className="text-vienna-text-muted hover:text-vienna-text-heading text-sm font-nunito transition-colors duration-200"
+                    >
+                      {label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

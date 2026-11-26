@@ -7,16 +7,16 @@ import { PaperTextureBackground } from "@/components/ui/PaperTextureBackground";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function BentoGridSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <PaperTextureBackground variant="gray" className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="mb-10 sm:mb-14 text-left">
+        <div className="mb-10 sm:mb-14 text-left max-w-6xl mx-auto">
           <h2 className="font-outfit font-extrabold text-vienna-text-heading text-2xl sm:text-3xl md:text-4xl tracking-tight">
-            {t("navGrid.headline")}
+            {lang === "id" ? "Jelajahi Dunia Vienna" : "Explore the Vienna World"}
           </h2>
         </div>
 

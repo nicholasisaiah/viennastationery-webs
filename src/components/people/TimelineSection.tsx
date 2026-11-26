@@ -4,7 +4,7 @@ import { TIMELINE_STEPS } from "@/data/timeline";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function TimelineSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <section className="bg-white py-16 md:py-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,10 +45,10 @@ export function TimelineSection() {
                           `}
                         >
                           <span className="font-outfit text-[10px] font-bold text-vienna-rose uppercase tracking-widest block mb-1">
-                            {step.stepNumber}. {step.title}
+                            {step.stepNumber}. {lang === "id" ? step.titleId : step.title}
                           </span>
                           <p className="font-nunito text-vienna-text-muted text-xs leading-snug">
-                            {step.description}
+                            {lang === "id" ? step.descriptionId : step.description}
                           </p>
                         </div>
                         {/* Vertical connector: card → dot */}
@@ -82,10 +82,10 @@ export function TimelineSection() {
                           `}
                         >
                           <span className="font-outfit text-[10px] font-bold text-vienna-rose uppercase tracking-widest block mb-1">
-                            {step.stepNumber}. {step.title}
+                            {step.stepNumber}. {lang === "id" ? step.titleId : step.title}
                           </span>
                           <p className="font-nunito text-vienna-text-muted text-xs leading-snug">
-                            {step.description}
+                            {lang === "id" ? step.descriptionId : step.description}
                           </p>
                         </div>
                       </>
@@ -114,10 +114,10 @@ export function TimelineSection() {
               />
               <div className={`p-5 rounded-xl shadow-soft ${step.bgClass}`}>
                 <span className="font-outfit text-xs font-bold text-vienna-rose uppercase tracking-widest block mb-1">
-                  {step.stepNumber}. {step.title}
+                  {step.stepNumber}. {lang === "id" ? step.titleId : step.title}
                 </span>
                 <p className="font-nunito text-vienna-text-muted text-sm leading-snug">
-                  {step.description}
+                  {lang === "id" ? step.descriptionId : step.description}
                 </p>
               </div>
             </div>

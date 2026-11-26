@@ -1,4 +1,4 @@
-﻿export const TRANSLATIONS = {
+export const TRANSLATIONS = {
   id: {
     nav: {
       journal: "Jurnal",

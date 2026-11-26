@@ -3,14 +3,17 @@ import { Metadata } from "next";
 import { ShopPageClient } from "./ShopPageClient";
 
 export const metadata: Metadata = {
-  title: "Shop — Vienna Stationery",
+  title: "Toko Katalog Produk Alat Tulis Estetik",
   description:
-    "Explore our curated collection of aesthetic stationery, notebooks, pens, washi tapes, and desk accessories. Shop the Vienna collection.",
+    "Jelajahi 75 koleksi produk stationery estetik pilihan Vienna: binder pastel, notebook spiral, pulpen gel, highlighter, kalkulator meja, dan tempat pensil lucu.",
+  alternates: {
+    canonical: "https://viennastationery.my.id/shop",
+  },
   openGraph: {
-    title: "Shop Vienna Stationery — Hand-Picked Essentials for Your Creative Desk",
-    description: "Notebooks, pens, washi tapes, and desk accessories curated for dreamers and planners.",
-    url: "https://vienna-stationery.com/shop",
-    images: ["https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=1200&q=80"],
+    title: "Toko Vienna Stationery — Katalog Alat Tulis & Binder Estetik",
+    description: "75 produk buku catatan, pena, binder, kalkulator, dan perlengkapan meja estetik pilihan.",
+    url: "https://viennastationery.my.id/shop",
+    images: ["https://down-id.img.susercontent.com/file/id-11134207-8224v-mkkje5pc2br56b.webp"],
   },
 };
 

@@ -4,7 +4,7 @@ import { PEOPLE_FACTS } from "@/data/peopleFacts";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function ThingsAboutUsSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <section className="bg-vienna-cream py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,10 +29,10 @@ export function ThingsAboutUsSection() {
               style={{ transform: `rotate(${fact.rotation}deg)` }}
             >
               <span className="font-outfit text-[10px] font-bold text-vienna-text-muted uppercase tracking-[0.2em] block mb-2">
-                {fact.category}
+                {lang === "id" ? fact.categoryId : fact.category}
               </span>
               <p className="font-playfair italic text-vienna-text-heading text-base leading-relaxed">
-                {fact.content}
+                {lang === "id" ? fact.contentId : fact.content}
               </p>
             </div>
           ))}
@@ -46,14 +46,14 @@ export function ThingsAboutUsSection() {
               `}
             >
               <div className="w-12 h-12 rounded-full bg-white/70 flex items-center justify-center text-vienna-rose flex-shrink-0 border border-vienna-rose/20">
-                ?
+                ♡
               </div>
               <div>
                 <span className="font-outfit text-[10px] font-bold text-vienna-rose uppercase tracking-[0.2em] block mb-1">
-                  {PEOPLE_FACTS[4].category}
+                  {lang === "id" ? PEOPLE_FACTS[4].categoryId : PEOPLE_FACTS[4].category}
                 </span>
                 <p className="font-playfair italic text-vienna-text-heading text-base sm:text-lg leading-relaxed">
-                  {PEOPLE_FACTS[4].content}
+                  {lang === "id" ? PEOPLE_FACTS[4].contentId : PEOPLE_FACTS[4].content}
                 </p>
               </div>
             </div>

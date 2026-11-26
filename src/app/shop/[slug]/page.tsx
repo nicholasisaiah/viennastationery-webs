@@ -25,13 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const priceStr = `Rp ${product.price.toLocaleString("id-ID")}`;
 
   return {
-    title: `${product.name} — ${priceStr}`,
-    description: product.description.substring(0, 160),
+    title: `${product.name} (${priceStr})`,
+    description: product.shortDescription || product.description.substring(0, 160),
+    alternates: {
+      canonical: `https://viennastationery.my.id/shop/${slug}`,
+    },
     openGraph: {
       title: `${product.name} ${discount ? `(-${discount}%)` : ""} — Vienna Stationery`,
-      description: product.description.substring(0, 200),
+      description: product.shortDescription || product.description.substring(0, 200),
       images: [{ url: product.image, width: 800, height: 800, alt: product.name }],
-      url: `https://vienna-stationery.my.id/shop/${slug}`,
+      url: `https://viennastationery.my.id/shop/${slug}`,
     },
   };
 }
@@ -47,5 +50,37 @@ export default async function ProductDetailPage({ params }: Props) {
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
 
-  return <ProductDetailClient product={product} relatedProducts={related} />;
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: product.images.length > 0 ? product.images : [product.image],
+    category: product.category,
+    brand: {
+      "@type": "Brand",
+      name: "Vienna Stationery",
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://viennastationery.my.id/shop/${product.slug}`,
+      priceCurrency: "IDR",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+      seller: {
+        "@type": "Organization",
+        name: "Vienna Stationery",
+      },
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <ProductDetailClient product={product} relatedProducts={related} />
+    </>
+  );
 }
