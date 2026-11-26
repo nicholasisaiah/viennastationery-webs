@@ -44,8 +44,8 @@ export function AboutSection() {
               >
                 <div className="relative w-full aspect-square overflow-hidden rounded-xs bg-vienna-blush">
                   <Image
-                    src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=400&q=80"
-                    alt="Cute stationery clips and stickers"
+                    src="https://down-id.img.susercontent.com/file/id-11134207-8224x-mjtmldq7uryb02@resize_w900_nl.webp"
+                    alt="Vienna gradient sticky notes and stationery"
                     fill
                     className="object-cover"
                     sizes="200px"

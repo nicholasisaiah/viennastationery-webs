@@ -54,8 +54,8 @@ export function FeaturedArticleSection({ article }: FeaturedArticleSectionProps)
                 >
                   <div className="relative w-full aspect-square overflow-hidden rounded-xs bg-vienna-blush">
                     <Image
-                      src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=300&q=80"
-                      alt="Stationery sticker snippet"
+                      src="https://down-id.img.susercontent.com/file/id-11134207-8224x-mjtmldq7uryb02@resize_w900_nl.webp"
+                      alt="Vienna gradient sticky notes snippet"
                       fill
                       className="object-cover"
                       sizes="140px"

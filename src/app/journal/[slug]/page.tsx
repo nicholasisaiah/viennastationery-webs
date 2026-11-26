@@ -99,13 +99,13 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
   const galleryItems = [
     {
-      src: "https://images.unsplash.com/photo-1483058712412-4245e9b90334?w=500&q=80",
+      src: "https://down-id.img.susercontent.com/file/id-11134207-81ztl-msqk1ko1rdvpd6@resize_w900_nl.webp",
       alt: "Stationery desk detail",
       caption: "Small details make the big difference.",
       borderVariant: "pink" as const,
     },
     {
-      src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&q=80",
+      src: "https://down-id.img.susercontent.com/file/id-11134207-82250-mi9txcomultv17@resize_w900_nl.webp",
       alt: "Color palette swatches",
       caption: "Curating your color palette.",
       borderVariant: "lavender" as const,

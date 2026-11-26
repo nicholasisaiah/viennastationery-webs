@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const PILLAR_IMAGES = [
-  "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&q=80",
-  "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80",
-  "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&q=80",
+  "https://down-id.img.susercontent.com/file/id-11134207-82250-mjrs4ituahaef4@resize_w900_nl.webp",
+  "https://down-id.img.susercontent.com/file/id-11134207-81zth-ms2oetkcwt8h4d@resize_w900_nl.webp",
+  "https://down-id.img.susercontent.com/file/id-11134207-8224q-mkkje5pcar5t1c@resize_w900_nl.webp",
 ];
 
 export function PillarsSection() {

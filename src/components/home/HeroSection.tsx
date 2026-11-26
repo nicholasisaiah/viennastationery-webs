@@ -58,8 +58,8 @@ export function HeroSection() {
               >
                 <div className="relative w-full h-full rounded-xs overflow-hidden bg-vienna-pink-pastel">
                   <Image
-                    src="https://images.unsplash.com/photo-1540553016722-983e48a2cd10?w=800&q=80"
-                    alt="Vienna Pink Planner with stationery"
+                    src="https://down-id.img.susercontent.com/file/id-11134207-82251-mjrwywfom8ef33.webp"
+                    alt="Vienna Pastel Spiral Notebook"
                     fill
                     className="object-cover"
                     priority
@@ -99,7 +99,7 @@ export function HeroSection() {
               >
                 <div className="relative w-full h-full overflow-hidden rounded-xs bg-vienna-lavender-light">
                   <Image
-                    src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=400&q=80"
+                    src="https://down-id.img.susercontent.com/file/id-11134207-8224q-mk8xbvnohjb46d.webp"
                     alt="Pastel binder notebook"
                     fill
                     className="object-cover object-center"

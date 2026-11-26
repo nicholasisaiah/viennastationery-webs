@@ -101,9 +101,9 @@ export const ARTICLES_DATA: Article[] = [
     tags: ["#CREATIVE", "#COLORPALETTE"],
     excerpt:
       "Curating harmonious color schemes in your journal with ink swatches and soft pastel highlighters.",
-    // Watercolor swatches / pastel color palette
+    // Real Vienna pastel highlighter set
     image:
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80",
+      "https://down-id.img.susercontent.com/file/id-11134207-8224q-mkkje5pcar5t1c@resize_w900_nl.webp",
     author: "Carmen Jessalyn Tjong Malik",
     authorAvatar: "/team/carmen.jpg",
     authorRole: "VISUAL DESIGN",
@@ -135,9 +135,9 @@ export const ARTICLES_DATA: Article[] = [
     tags: ["#STUDYVIBES", "#BINDERSETUP"],
     excerpt:
       "Transform plain ring binders into personalized creative archives using cutouts, polaroids, and stickers.",
-    // Decorated binder / planner with stickers and washi tape
+    // Real Vienna ring binder
     image:
-      "https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=800&q=80",
+      "https://down-id.img.susercontent.com/file/id-11134207-8224v-mkkje5pc2br56b.webp",
     author: "Carmen Jessalyn Tjong Malik",
     authorAvatar: "/team/carmen.jpg",
     authorRole: "VISUAL DESIGN",
@@ -186,9 +186,9 @@ export const ARTICLES_DATA: Article[] = [
     tags: ["#STATIONERYLOVE", "#PAPERGUIDE"],
     excerpt:
       "GSM ratings explained: how to choose paper that won't bleed when using heavy inks and markers.",
-    // Fountain pen writing on paper, close up
+    // Real Vienna loose leaf binder refill paper
     image:
-      "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=800&q=80",
+      "https://down-id.img.susercontent.com/file/id-11134207-8224x-mi9o1q1h9l3597@resize_w900_nl.webp",
     author: "Nicholas Isaiah",
     authorAvatar: "/team/nicholas.jpg",
     authorRole: "WEB DEVELOPMENT",

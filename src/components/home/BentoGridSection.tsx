@@ -55,7 +55,7 @@ export function BentoGridSection() {
             </div>
             <div className="relative w-full sm:w-1/2 min-h-[180px] sm:min-h-full bg-vienna-offwhite">
               <Image
-                src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600&q=80"
+                src="https://down-id.img.susercontent.com/file/id-11134207-8224w-mjtmldq7p5oje8.webp"
                 alt="Vienna Shop Display"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"

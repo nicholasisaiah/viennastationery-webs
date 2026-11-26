@@ -46,7 +46,7 @@ export function ShopHeroSection() {
               {/* Polaroid 1 (Left tilt) */}
               <div className="absolute top-0 left-0 transform -rotate-6 hover:rotate-0 hover-lift transition-transform duration-300 z-10">
                 <PolaroidFrame
-                  src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=400&q=80"
+                  src="https://down-id.img.susercontent.com/file/id-11134207-8224v-mkkje5pc2br56b.webp"
                   alt="Dream Binder"
                   caption="the dream binder"
                   showWashiTape={true}
@@ -60,7 +60,7 @@ export function ShopHeroSection() {
               {/* Polaroid 2 (Right tilt) */}
               <div className="absolute top-6 right-0 transform rotate-4 hover:rotate-0 hover-lift transition-transform duration-300 z-20">
                 <PolaroidFrame
-                  src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=400&q=80"
+                  src="https://down-id.img.susercontent.com/file/id-11134207-8224u-mk8vxsjc1udecd.webp"
                   alt="Soft Touch Calculator"
                   caption="soft touch"
                   showWashiTape={true}
@@ -74,7 +74,7 @@ export function ShopHeroSection() {
               {/* Polaroid 3 (Bottom center) */}
               <div className="absolute -bottom-4 left-1/4 transform rotate-2 hover:rotate-0 hover-lift transition-transform duration-300 z-30">
                 <PolaroidFrame
-                  src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&q=80"
+                  src="https://down-id.img.susercontent.com/file/id-11134207-8224q-mkkje5pcar5t1c@resize_w900_nl.webp"
                   alt="Palette Swatch Set"
                   caption="pastel palette"
                   showWashiTape={false}

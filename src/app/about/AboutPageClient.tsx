@@ -72,7 +72,7 @@ export function AboutPageClient() {
             <div className="bg-white p-2 w-24 rounded-sm">
               <div className="relative w-full aspect-square overflow-hidden rounded-xs">
                 <Image
-                  src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=200&q=80"
+                  src="https://down-id.img.susercontent.com/file/id-11134207-8224z-mkd2i7atlnnob9@resize_w900_nl.webp"
                   alt="Vienna stationery"
                   fill className="object-cover" sizes="96px"
                 />
@@ -84,7 +84,7 @@ export function AboutPageClient() {
             <div className="bg-white p-2 w-20 rounded-sm">
               <div className="relative w-full aspect-square overflow-hidden rounded-xs">
                 <Image
-                  src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=200&q=80"
+                  src="https://down-id.img.susercontent.com/file/id-11134207-8224v-mkkje5pc2br56b.webp"
                   alt="Vienna journal" fill className="object-cover" sizes="80px"
                 />
               </div>
