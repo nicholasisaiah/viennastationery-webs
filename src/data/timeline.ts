@@ -9,7 +9,7 @@ export const TIMELINE_STEPS: TimelineStep[] = [
   {
     stepNumber: "01",
     title: "Idea",
-    description: "Scattered notes on a napkin in late 2023",
+    description: "Sparked from a college assignment & late-night notes in 2026",
     bgClass: "bg-vienna-paper-gray border border-vienna-lavender/40",
   },
   {

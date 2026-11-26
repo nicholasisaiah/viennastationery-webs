@@ -46,14 +46,14 @@ export function AboutPageClient() {
 
   const stats = lang === "id"
     ? [
-        { number: "2019", label: "Didirikan", emoji: "📅" },
-        { number: "12+", label: "Produk Dikurasi", emoji: "📦" },
+        { number: "2026", label: "Didirikan", emoji: "📅" },
+        { number: "75", label: "Produk Dikurasi", emoji: "📦" },
         { number: "12K+", label: "Pelanggan Bahagia", emoji: "🌸" },
         { number: "100%", label: "Dibuat dengan Cinta", emoji: "♡" },
       ]
     : [
-        { number: "2019", label: "Founded", emoji: "📅" },
-        { number: "12+", label: "Curated Products", emoji: "📦" },
+        { number: "2026", label: "Founded", emoji: "📅" },
+        { number: "75", label: "Curated Products", emoji: "📦" },
         { number: "12K+", label: "Happy Customers", emoji: "🌸" },
         { number: "100%", label: "Made with Love", emoji: "♡" },
       ];
@@ -262,7 +262,7 @@ export function AboutPageClient() {
               }
             </p>
             <p className="font-outfit text-xs font-bold text-vienna-rose uppercase tracking-widest">
-              — Vienna, Since 2019
+              — Vienna, Since 2026
             </p>
             <div className="pt-4">
               <Button href="/shop" variant="primary" size="md" ariaLabel={t("hero.ctaShop")}>

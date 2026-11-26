@@ -63,9 +63,9 @@ export function StorySection() {
             <div className="flex items-center justify-between pt-6">
               {/* Pink Circle at bottom-left */}
               <div className="w-6 h-6 rounded-full bg-vienna-blush" aria-hidden="true" />
-              {/* Handwritten "Circa 2019" at bottom-right */}
+              {/* Handwritten "Circa 2026" at bottom-right */}
               <span className="handwritten text-vienna-text-muted text-lg">
-                Circa 2019
+                Circa 2026
               </span>
             </div>
           </div>
